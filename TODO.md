@@ -8,7 +8,7 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `.venv`, `pyproject.toml`, `.gitignore`, `.env.example`, `LICENSE`, `AGENTS.md`, `.pre-commit-config.yaml`, `scripts/check_secrets.py`, `scripts/run_tests.py`, fixtures em `tests/fixtures/`, instalação de dependências e hook do pre-commit.
 - [x] **2. Núcleo, Logger, Modelos e Cliente HTTP (`feat/core-http-models`)**
   - `config.py`, `logging_config.py` (pasta `logs/` local + JSON estruturado Cloud Logging em `stderr`), `models.py` (validação estrita + `ToolError` + envelope `consultado_em` / `tempo_resposta_ms` / `quantidade_registros`), `http_client.py` (`httpx.AsyncClient`, retry, fallback encoding, cache TTL em memória) e `tests/test_models_validation.py`.
-- [ ] **3. Tools de Receita (`feat/tools-receita`)**
+- [x] **3. Tools de Receita (`feat/tools-receita`)**
   - `services/common.py`, `services/receita.py`, `tools/receita.py` (`get_receita_detalhada`, `get_receita_analise`) e `tests/test_receita_tools.py`.
 - [ ] **4. Tools de Despesa e Orçamento (`feat/tools-despesa`)**
   - `services/despesa.py`, `services/orcamento.py`, `tools/despesa.py` (`buscar_empenhos_despesa`, `get_despesa_analise`, `get_despesa_auditoria`, `get_maiores_credores`, `get_despesa_por_funcao`, `get_despesa_por_secretaria`, `get_despesa_orcamentaria_analise`) e `tests/test_despesa_tools.py`.
