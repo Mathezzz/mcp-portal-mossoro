@@ -14,7 +14,7 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `services/despesa.py`, `services/orcamento.py`, `tools/despesa.py` (`buscar_empenhos_despesa`, `get_despesa_analise`, `get_despesa_auditoria`, `get_maiores_credores`, `get_despesa_por_funcao`, `get_despesa_por_secretaria`, `get_despesa_orcamentaria_analise`) e `tests/test_despesa_tools.py`.
 - [x] **5. Tools Transversais (`feat/tools-transversais`)**
   - `services/licitacoes.py`, `services/contratos.py`, `tools/transversais.py` (`get_comparativo_receita_despesa` em paralelo, `get_licitacoes` agregada, `get_contratos` agregada) e `tests/test_transversais_tools.py`.
-- [ ] **6. Tools de Vereadores — SAPL (`feat/tools-vereadores`)**
+- [x] **6. Tools de Vereadores — SAPL (`feat/tools-vereadores`)**
   - `services/sapl.py`, `tools/vereadores.py` (`get_indicacoes_vereadores` com filtro opcional por vereador) e `tests/test_vereadores_tools.py`.
 - [ ] **7. Tools de Obras Públicas (`feat/tools-obras`)**
   - `services/obras.py`, `tools/obras.py` (`get_obras`, `check_obra_delay`) e `tests/test_obras_tools.py`.
