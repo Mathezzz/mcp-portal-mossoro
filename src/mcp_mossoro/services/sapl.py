@@ -106,3 +106,96 @@ def summarize_sapl_materias(
     por_vereador = dict(Counter(m["autor"] for m in filtradas).most_common())
     por_tipo = dict(Counter(m["tipo"] for m in filtradas).most_common())
     return filtradas, por_vereador, por_tipo
+
+
+# --- Sessões Plenárias (Pautas e Atas) ---
+
+def _limpar_html(texto: str) -> str:
+    """Remove tags HTML e normaliza espaços."""
+    import re
+    sem_tags = re.sub(r"<[^>]+>", " ", texto)
+    return re.sub(r"\s+", " ", sem_tags).strip()
+
+
+def parse_sessoes_plenarias(
+    html: str,
+    data_inicio: str | None = None,
+    data_fim: str | None = None,
+) -> list[dict[str, Any]]:
+    """Extrai sessões plenárias (cod_sessao_plen, título, data) do HTML do SAPL."""
+    from datetime import datetime
+    import re
+
+    dt_inicio = datetime.strptime(data_inicio, "%d/%m/%Y").date() if data_inicio else None
+    dt_fim = datetime.strptime(data_fim, "%d/%m/%Y").date() if data_fim else None
+
+    padrao = re.compile(
+        r'href=["\'][^"\']*cod_sessao_plen=(\d+)[^"\']*["\'][^>]*>(.*?)</a>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    sessoes: list[dict[str, Any]] = []
+    vistos: set[str] = set()
+
+    for cod, texto_raw in padrao.findall(html):
+        if cod in vistos:
+            continue
+        vistos.add(cod)
+        titulo = _limpar_html(texto_raw)
+        m_data = re.search(r"(\d{2}/\d{2}/\d{4})", titulo)
+        data_str = m_data.group(1) if m_data else None
+
+        if data_str and (dt_inicio or dt_fim):
+            try:
+                dt_sessao = datetime.strptime(data_str, "%d/%m/%Y").date()
+            except ValueError:
+                dt_sessao = None
+            if dt_sessao:
+                if dt_inicio and dt_sessao < dt_inicio:
+                    continue
+                if dt_fim and dt_sessao > dt_fim:
+                    continue
+
+        sessoes.append(
+            {
+                "cod_sessao_plen": cod,
+                "titulo": titulo,
+                "data": data_str,
+                "url": f"https://sistema.mossoro.rn.leg.br/consultas/sessao_plenaria/sessao_plenaria_mostrar_proc?cod_sessao_plen={cod}",
+            }
+        )
+
+    return sessoes
+
+
+def parse_detalhes_sessao(html: str) -> str:
+    """Extrai resumo textual limpo da pauta/ata de uma sessão plenária."""
+    import re
+
+    sem_scripts = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.IGNORECASE | re.DOTALL)
+    texto = _limpar_html(sem_scripts)
+    return texto[:1500] + ("..." if len(texto) > 1500 else "")
+
+
+async def fetch_sessoes_plenarias(
+    client: Any,
+    data_inicio: str | None = None,
+    data_fim: str | None = None,
+    incluir_detalhes: bool = True,
+    limite: int = 10,
+) -> tuple[list[dict[str, Any]], str, bool]:
+    """Busca sessões plenárias no SAPL e opcionalmente seus detalhes."""
+    from mcp_mossoro.config import SAPL_SESSAO_DETALHE_URL, SAPL_SESSOES_URL
+
+    html, cache_hit = await client.get_text(SAPL_SESSOES_URL)
+    sessoes = parse_sessoes_plenarias(html, data_inicio=data_inicio, data_fim=data_fim)[:limite]
+
+    if incluir_detalhes:
+        for sessao in sessoes:
+            detalhe_url = f"{SAPL_SESSAO_DETALHE_URL}?cod_sessao_plen={sessao['cod_sessao_plen']}"
+            try:
+                det_html, _ = await client.get_text(detalhe_url)
+                sessao["resumo_pauta_ata"] = parse_detalhes_sessao(det_html)
+            except Exception:
+                sessao["resumo_pauta_ata"] = None
+
+    return sessoes, SAPL_SESSOES_URL, cache_hit

@@ -13,7 +13,14 @@ EPUBLICA_BASE_URL = (
 SAPL_URL = (
     "https://sistema.mossoro.rn.leg.br/relatorios_administrativos/protocolo/protocolo_index_html"
 )
+SAPL_SESSOES_URL = (
+    "https://sistema.mossoro.rn.leg.br/consultas/sessao_plenaria/sessao_plenaria_index_html"
+)
+SAPL_SESSAO_DETALHE_URL = (
+    "https://sistema.mossoro.rn.leg.br/consultas/sessao_plenaria/sessao_plenaria_mostrar_proc"
+)
 OBRAS_URL = "https://prefeiturademossoro.com.br/transparencia/obras"
+EMENDAS_URL = "https://prefeiturademossoro.com.br/transparencia/receitas/emendas"
 
 LIMITE_MAX_LISTAGEM = 200
 LIMITE_MAX_RECEITAS = 500

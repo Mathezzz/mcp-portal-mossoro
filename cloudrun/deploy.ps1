@@ -41,8 +41,12 @@ $repoFqdn = "$Region-docker.pkg.dev/$ProjectId/$RepoName"
 $imageTag = "$repoFqdn/${ServiceName}:latest"
 
 Write-Host "==> Verificando Artifact Registry: $repoFqdn" -ForegroundColor Cyan
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
 gcloud artifacts repositories describe $RepoName --location $Region --project $ProjectId *> $null
-if ($LASTEXITCODE -ne 0) {
+$repoExists = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $prevEap
+if (-not $repoExists) {
     gcloud artifacts repositories create $RepoName --repository-format=docker --location=$Region --project $ProjectId
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }

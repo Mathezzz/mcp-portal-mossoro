@@ -13,7 +13,7 @@ async def test_servidor_registra_todas_tools_resources_e_prompts():
     resources = await mcp.list_resources()
     prompts = await mcp.list_prompts()
 
-    assert len(tools) == 15
+    assert len(tools) == 18
     assert len(resources) == 8
     assert len(prompts) == 1
 

@@ -109,6 +109,71 @@ command = "C:/caminho/.venv/Scripts/python.exe"
 args = ["-m", "mcp_mossoro.server", "--transport", "stdio"]
 ```
 
+### 3. Antigravity
+
+No **Antigravity**, adicione o servidor MCP no arquivo de configuração `mcp_config.json` (acessível pelo painel de MCP Servers → *Manage MCP Servers* → *View raw config*):
+
+**Modo remoto (Cloud Run / HTTP):**
+```json
+{
+  "mcpServers": {
+    "portal-transparencia-mossoro": {
+      "serverUrl": "https://SEU-SERVICO-CLOUD-RUN.run.app/mcp"
+    }
+  }
+}
+```
+
+**Modo local (`stdio`):**
+```json
+{
+  "mcpServers": {
+    "portal-transparencia-mossoro": {
+      "command": "C:\\Users\\SEU_USUARIO\\python\\mcp_portal_transparencia_mossoro\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "mcp_mossoro.server", "--transport", "stdio"]
+    }
+  }
+}
+```
+
+### 4. OpenCode
+
+No **OpenCode**, configure o servidor MCP no arquivo `opencode.json` na raiz do projeto (ou em `~/.config/opencode/opencode.json`):
+
+**Modo remoto (Cloud Run / HTTP):**
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "portal-transparencia-mossoro": {
+      "type": "remote",
+      "url": "https://SEU-SERVICO-CLOUD-RUN.run.app/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+**Modo local (`stdio`):**
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "portal-transparencia-mossoro": {
+      "type": "local",
+      "command": [
+        "C:\\Users\\SEU_USUARIO\\python\\mcp_portal_transparencia_mossoro\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mcp_mossoro.server",
+        "--transport",
+        "stdio"
+      ],
+      "enabled": true
+    }
+  }
+}
+```
+
 ---
 
 ## Deploy no Google Cloud Run
@@ -123,9 +188,16 @@ powershell -ExecutionPolicy Bypass -File cloudrun/deploy.ps1 -ProjectId SEU_PROJ
 
 ## TODO (Próximas Features)
 
-- [ ] **Antigravity**: Adicionar guia de configuração e integração nativa no README.
-- [ ] **OpenCode**: Adicionar guia de configuração no `opencode.json` para consumo local e remoto.
+- [x] **Antigravity**: Adicionar guia de configuração e integração nativa no README.
+- [x] **OpenCode**: Adicionar guia de configuração no `opencode.json` para consumo local e remoto.
 - [x] **GitHub Wiki**: Páginas publicadas na [Wiki do repositório](https://github.com/Mathezzz/mcp-portal-mossoro/wiki) explicando extrações, agregações, transparência em erros, catálogo e deploy.
+
+---
+
+## Exemplos de Agentes Consumidores
+
+Veja exemplos práticos de agentes que consomem este servidor MCP em produção (via `streamable-http`) no repositório:
+- **[agente-consumidor-mcp-portal-mossoro](https://github.com/Mathezzz/agente-consumidor-mcp-portal-mossoro)** — Contém implementações com **CrewAI** e **LangChain (`create_agent`)**, memória das últimas 6 mensagens e logging estruturado.
 
 ---
 
