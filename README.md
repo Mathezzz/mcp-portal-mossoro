@@ -3,6 +3,7 @@
 Servidor **MCP (Model Context Protocol)** em Python com **FastMCP** para tornar os dados públicos da Prefeitura e da Câmara Municipal de **Mossoró/RN** acessíveis a agentes de IA, entregando informações **já agregadas, validadas e prontas para explicar ao cidadão**.
 
 > **Repositório:** `https://github.com/Mathezzz/mcp-portal-mossoro`  
+> **Wiki (Documentação Técnica, Extrações e Agregações):** [Acesse a Wiki do projeto](https://github.com/Mathezzz/mcp-portal-mossoro/wiki)  
 > **Licença:** MIT
 
 ---
@@ -124,7 +125,7 @@ powershell -ExecutionPolicy Bypass -File cloudrun/deploy.ps1 -ProjectId SEU_PROJ
 
 - [ ] **Antigravity**: Adicionar guia de configuração e integração nativa no README.
 - [ ] **OpenCode**: Adicionar guia de configuração no `opencode.json` para consumo local e remoto.
-- [ ] **GitHub Wiki**: Criar páginas na Wiki do repositório explicando em detalhes a arquitetura, fluxo de agregação contábil, exemplos de perguntas e troubleshooting.
+- [x] **GitHub Wiki**: Páginas publicadas na [Wiki do repositório](https://github.com/Mathezzz/mcp-portal-mossoro/wiki) explicando extrações, agregações, transparência em erros, catálogo e deploy.
 
 ---
 
