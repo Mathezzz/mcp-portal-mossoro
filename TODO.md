@@ -10,7 +10,7 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `config.py`, `logging_config.py` (pasta `logs/` local + JSON estruturado Cloud Logging em `stderr`), `models.py` (validação estrita + `ToolError` + envelope `consultado_em` / `tempo_resposta_ms` / `quantidade_registros`), `http_client.py` (`httpx.AsyncClient`, retry, fallback encoding, cache TTL em memória) e `tests/test_models_validation.py`.
 - [x] **3. Tools de Receita (`feat/tools-receita`)**
   - `services/common.py`, `services/receita.py`, `tools/receita.py` (`get_receita_detalhada`, `get_receita_analise`) e `tests/test_receita_tools.py`.
-- [ ] **4. Tools de Despesa e Orçamento (`feat/tools-despesa`)**
+- [x] **4. Tools de Despesa e Orçamento (`feat/tools-despesa`)**
   - `services/despesa.py`, `services/orcamento.py`, `tools/despesa.py` (`buscar_empenhos_despesa`, `get_despesa_analise`, `get_despesa_auditoria`, `get_maiores_credores`, `get_despesa_por_funcao`, `get_despesa_por_secretaria`, `get_despesa_orcamentaria_analise`) e `tests/test_despesa_tools.py`.
 - [ ] **5. Tools Transversais (`feat/tools-transversais`)**
   - `services/licitacoes.py`, `services/contratos.py`, `tools/transversais.py` (`get_comparativo_receita_despesa` em paralelo, `get_licitacoes` agregada, `get_contratos` agregada) e `tests/test_transversais_tools.py`.
@@ -22,3 +22,5 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `resources/transparencia.py` (`escopo-e-limitacoes`, `vereadores` com instruções de consulta, `tipos-materia`), `resources/cidade.py` (`pracas`, `pontos-turisticos`, `populacao`, `empreendimentos`, `industrias`), `prompts/transparencia.py` e `tests/test_resources_prompts.py`.
 - [ ] **9. Servidor FastMCP, Rate Limit, Cloud Run e README (`feat/server-cloudrun-docs`)**
   - `server.py` (stdio + HTTP stateless, rate limit por IP, `/ok`), `Dockerfile`, `cloudrun/deploy.ps1` (`--max-instances=2`, `--concurrency=80`), `cloudrun/env.example`, `README.md` (instalação Claude/Codex + TODO Antigravity/OpenCode) e validação final.
+- [ ] **10. Wiki do GitHub (Pós-publicação)**
+  - Criar páginas na GitHub Wiki explicando o funcionamento detalhado do projeto, arquitetura, fluxo de agregação, exemplos de uso e troubleshooting.
