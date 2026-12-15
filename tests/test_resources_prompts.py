@@ -43,3 +43,26 @@ async def test_prompt_assistente_portal_transparencia(mcp_res):
     texto = str(messages)
     assert "LGPD" in texto
     assert "pt-BR" in texto or "português brasileiro" in texto
+
+
+async def test_resource_individual_vereador(mcp_res):
+    import httpx
+    import respx
+    from mcp_mossoro.http_client import get_http_client
+
+    get_http_client().clear_cache()
+    url = "https://sistema.mossoro.rn.leg.br/consultas/parlamentar/biografia/biografia_index_html?cod_parlamentar=155"
+    with respx.mock:
+        respx.get(url).mock(
+            return_value=httpx.Response(200, text="<p>Alex do Frango nasceu em Mossoró.</p>")
+        )
+        res_list = await mcp_res.read_resource("mossoro://camara/vereadores/155")
+        data = json.loads(res_list.contents[0].content)
+
+    assert data["cod_parlamentar"] == 155
+    assert data["nome"] == "Alex do Frango"
+    assert "nasceu em Mossoró" in data["biografia"]
+
+    inexistente = await mcp_res.read_resource("mossoro://camara/vereadores/999999")
+    data_err = json.loads(inexistente.contents[0].content)
+    assert "erro" in data_err

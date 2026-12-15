@@ -22,9 +22,9 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `resources/transparencia.py` (`escopo-e-limitacoes`, `vereadores` com instruções de consulta, `tipos-materia`), `resources/cidade.py` (`pracas`, `pontos-turisticos`, `populacao`, `empreendimentos`, `industrias`), `prompts/transparencia.py` e `tests/test_resources_prompts.py`.
 - [x] **9. Servidor FastMCP, Rate Limit, Cloud Run e README (`feat/server-cloudrun-docs`)**
   - `server.py` (stdio + HTTP stateless, rate limit por IP, `/ok`), `Dockerfile`, `cloudrun/deploy.ps1` (`--max-instances=2`, `--concurrency=80`), `cloudrun/env.example`, `README.md` (instalação Claude/Codex + TODO Antigravity/OpenCode) e validação final.
-- [ ] **10. Wiki do GitHub (Pós-publicação)**
+- [x] **10. Wiki do GitHub (Pós-publicação)**
   - Criar páginas na GitHub Wiki explicando o funcionamento detalhado do projeto, arquitetura, fluxo de agregação, exemplos de uso e troubleshooting.
-- [ ] **11. Resource individual de vereadores (Roadmap futuro)**
+- [x] **11. Resource individual de vereadores (Roadmap futuro)**
   - Criar resource `mossoro://camara/vereadores/{cod_parlamentar}` com biografia e dados completos extraídos de `https://sistema.mossoro.rn.leg.br/consultas/parlamentar/biografia/biografia_index_html?cod_parlamentar=<id>`.
 - [ ] **12. Matérias de sessão plenária no SAPL (Roadmap futuro)**
   - Explorar e mapear a página `https://sistema.mossoro.rn.leg.br/consultas/sessao_plenaria/agenda_sessao_plen_mostrar_proc?cod_sessao_plen=1320&dat_sessao=15/12/2026` para futura tool/resource de pautas de sessão.
