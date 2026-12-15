@@ -16,7 +16,7 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `services/licitacoes.py`, `services/contratos.py`, `tools/transversais.py` (`get_comparativo_receita_despesa` em paralelo, `get_licitacoes` agregada, `get_contratos` agregada) e `tests/test_transversais_tools.py`.
 - [x] **6. Tools de Vereadores — SAPL (`feat/tools-vereadores`)**
   - `services/sapl.py`, `tools/vereadores.py` (`get_indicacoes_vereadores` com filtro opcional por vereador) e `tests/test_vereadores_tools.py`.
-- [ ] **7. Tools de Obras Públicas (`feat/tools-obras`)**
+- [x] **7. Tools de Obras Públicas (`feat/tools-obras`)**
   - `services/obras.py`, `tools/obras.py` (`get_obras`, `check_obra_delay`) e `tests/test_obras_tools.py`.
 - [ ] **8. MCP Resources e Prompts (`feat/resources-prompts`)**
   - `resources/transparencia.py` (`escopo-e-limitacoes`, `vereadores` com instruções de consulta, `tipos-materia`), `resources/cidade.py` (`pracas`, `pontos-turisticos`, `populacao`, `empreendimentos`, `industrias`), `prompts/transparencia.py` e `tests/test_resources_prompts.py`.
