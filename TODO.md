@@ -20,7 +20,7 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
   - `services/obras.py`, `tools/obras.py` (`get_obras`, `check_obra_delay`) e `tests/test_obras_tools.py`.
 - [x] **8. MCP Resources e Prompts (`feat/resources-prompts`)**
   - `resources/transparencia.py` (`escopo-e-limitacoes`, `vereadores` com instruções de consulta, `tipos-materia`), `resources/cidade.py` (`pracas`, `pontos-turisticos`, `populacao`, `empreendimentos`, `industrias`), `prompts/transparencia.py` e `tests/test_resources_prompts.py`.
-- [ ] **9. Servidor FastMCP, Rate Limit, Cloud Run e README (`feat/server-cloudrun-docs`)**
+- [x] **9. Servidor FastMCP, Rate Limit, Cloud Run e README (`feat/server-cloudrun-docs`)**
   - `server.py` (stdio + HTTP stateless, rate limit por IP, `/ok`), `Dockerfile`, `cloudrun/deploy.ps1` (`--max-instances=2`, `--concurrency=80`), `cloudrun/env.example`, `README.md` (instalação Claude/Codex + TODO Antigravity/OpenCode) e validação final.
 - [ ] **10. Wiki do GitHub (Pós-publicação)**
   - Criar páginas na GitHub Wiki explicando o funcionamento detalhado do projeto, arquitetura, fluxo de agregação, exemplos de uso e troubleshooting.
