@@ -1,10 +1,18 @@
 """MCP Resources sobre escopo da API, LGPD e Câmara Municipal de Mossoró."""
 
+import html
 import json
+import re
 
 from fastmcp import FastMCP
 
+from mcp_mossoro.http_client import get_http_client
 from mcp_mossoro.services.sapl import TIPO_MATERIA_LABEL
+
+_SAPL_BIOGRAFIA_URL = (
+    "https://sistema.mossoro.rn.leg.br/consultas/parlamentar/biografia/biografia_index_html"
+)
+_TAG_RE = re.compile(r"<[^>]+>")
 
 VEREADORES_CAMARA_MOSSORO = [
     {"nome": "Alex do Frango", "nome_civil": "Alexsandro Vasconcelos Valentim", "cod_parlamentar": 155, "identificador_sapl": "vereador.alex.frango", "termo_busca": "alex.frango"},
@@ -89,6 +97,54 @@ def register_transparencia_resources(mcp: FastMCP) -> None:
             {
                 "instrucoes": "Use o código (ex.: 'IND', 'REQ', 'PDL') no parâmetro 'tipo_materia' de 'get_indicacoes_vereadores', ou 'TODOS'.",
                 "tipos": TIPO_MATERIA_LABEL,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+
+    @mcp.resource("mossoro://camara/vereadores/{cod_parlamentar}")
+    async def detalhes_vereador(cod_parlamentar: str) -> str:
+        """Retorna dados e biografia oficial do vereador no SAPL pelo cod_parlamentar."""
+        try:
+            cod_int = int(cod_parlamentar)
+        except ValueError:
+            return json.dumps(
+                {
+                    "erro": f"Código de parlamentar inválido: '{cod_parlamentar}'. Informe um número inteiro (ex.: '155').",
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+
+        parlamentar = next(
+            (v for v in VEREADORES_CAMARA_MOSSORO if v["cod_parlamentar"] == cod_int),
+            None,
+        )
+        if not parlamentar:
+            return json.dumps(
+                {
+                    "erro": f"Parlamentar com cod_parlamentar={cod_int} não encontrado na lista atual.",
+                    "codigos_validos": [v["cod_parlamentar"] for v in VEREADORES_CAMARA_MOSSORO],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+
+        url_bio = f"{_SAPL_BIOGRAFIA_URL}?cod_parlamentar={cod_int}"
+        client = get_http_client()
+        html_text, final_url, cache_hit = await client.fetch_html(
+            "GET",
+            url_bio,
+            referer="https://sistema.mossoro.rn.leg.br/consultas/parlamentar/parlamentar_index_html",
+        )
+        biografia = re.sub(r"\s+", " ", html.unescape(_TAG_RE.sub(" ", html_text))).strip()
+
+        return json.dumps(
+            {
+                **parlamentar,
+                "url_biografia": final_url,
+                "cache_hit": cache_hit,
+                "biografia": biografia,
             },
             ensure_ascii=False,
             indent=2,
