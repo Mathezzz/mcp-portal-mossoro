@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: block-env-and-secrets
+        name: Bloqueia .env e segredos
+        entry: python scripts/check_secrets.py
+        language: system
+        pass_filenames: true
+        types: [file]
+      - id: run-tests
+        name: Roda os testes (pytest)
+        entry: python scripts/run_tests.py
+        language: system
+        pass_filenames: false
+        always_run: true
