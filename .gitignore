@@ -1,0 +1,26 @@
+# Ambientes virtuais e Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Segredos e variáveis locais
+.env
+.env.*
+!.env.example
+
+# Logs locais
+logs/
+*.log
+
+# IDEs e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
