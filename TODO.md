@@ -6,7 +6,7 @@ Checklist enumerado de acompanhamento. Marque `[x]` ao concluir cada etapa para 
 
 - [x] **1. Fundação do repositório (`chore/repo-setup`)**
   - `.venv`, `pyproject.toml`, `.gitignore`, `.env.example`, `LICENSE`, `AGENTS.md`, `.pre-commit-config.yaml`, `scripts/check_secrets.py`, `scripts/run_tests.py`, fixtures em `tests/fixtures/`, instalação de dependências e hook do pre-commit.
-- [ ] **2. Núcleo, Logger, Modelos e Cliente HTTP (`feat/core-http-models`)**
+- [x] **2. Núcleo, Logger, Modelos e Cliente HTTP (`feat/core-http-models`)**
   - `config.py`, `logging_config.py` (pasta `logs/` local + JSON estruturado Cloud Logging em `stderr`), `models.py` (validação estrita + `ToolError` + envelope `consultado_em` / `tempo_resposta_ms` / `quantidade_registros`), `http_client.py` (`httpx.AsyncClient`, retry, fallback encoding, cache TTL em memória) e `tests/test_models_validation.py`.
 - [ ] **3. Tools de Receita (`feat/tools-receita`)**
   - `services/common.py`, `services/receita.py`, `tools/receita.py` (`get_receita_detalhada`, `get_receita_analise`) e `tests/test_receita_tools.py`.
