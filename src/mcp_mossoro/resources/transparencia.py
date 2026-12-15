@@ -7,27 +7,28 @@ from fastmcp import FastMCP
 from mcp_mossoro.services.sapl import TIPO_MATERIA_LABEL
 
 VEREADORES_CAMARA_MOSSORO = [
-    {"nome": "Alex do Frango", "identificador_sapl": "vereador.alex.frango", "termo_busca": "alex.frango"},
-    {"nome": "Cabo Deyvison", "identificador_sapl": "vereador.cabo.deyvison", "termo_busca": "cabo.deyvison"},
-    {"nome": "Dr. Cubano", "identificador_sapl": "vereador.dr.cubano", "termo_busca": "dr.cubano"},
-    {"nome": "Genilson Alves", "identificador_sapl": "vereador.genilson.alves", "termo_busca": "genilson.alves"},
-    {"nome": "Jailson Nogueira", "identificador_sapl": "vereador.jailson.nogueira", "termo_busca": "jailson.nogueira"},
-    {"nome": "João Marcelo", "identificador_sapl": "vereador.joao.marcelo", "termo_busca": "joao.marcelo"},
-    {"nome": "John Kenneth", "identificador_sapl": "vereador.johnkenneth", "termo_busca": "johnkenneth"},
-    {"nome": "Kayo Freire", "identificador_sapl": "vereador.kayo.freire", "termo_busca": "kayo.freire"},
-    {"nome": "Lucas das Malhas / Lucas Magalhães", "identificador_sapl": "vereador.lucas.magalhaes", "termo_busca": "lucas.magalhaes"},
-    {"nome": "Marcos Antônio", "identificador_sapl": "vereador.marcos.antonio", "termo_busca": "marcos.antonio"},
-    {"nome": "Marleide Cunha", "identificador_sapl": "vereador.marleide.cunha", "termo_busca": "marleide.cunha"},
-    {"nome": "Mazinho do Saci", "identificador_sapl": "vereador.mazinho.saci", "termo_busca": "mazinho.saci"},
-    {"nome": "Ozaniel Mesquita", "identificador_sapl": "vereador.ozanielmesquita", "termo_busca": "ozanielmesquita"},
-    {"nome": "Petras", "identificador_sapl": "vereador.petras", "termo_busca": "petras"},
-    {"nome": "Plúvia", "identificador_sapl": "vereador.pluvia", "termo_busca": "pluvia"},
-    {"nome": "Ricardo de Dodoca", "identificador_sapl": "vereador.ricardo.dodoca", "termo_busca": "ricardo.dodoca"},
-    {"nome": "Thiago Marques", "identificador_sapl": "vereador.thiago.marques", "termo_busca": "thiago.marques"},
-    {"nome": "Tony Cabelos", "identificador_sapl": "vereador.tony.cabelos", "termo_busca": "tony.cabelos"},
-    {"nome": "Vavá", "identificador_sapl": "vereador.vava", "termo_busca": "vava"},
-    {"nome": "Vladimir", "identificador_sapl": "vereador.vladimir", "termo_busca": "vladimir"},
-    {"nome": "Wiginis Cavalcante", "identificador_sapl": "vereador.wiginis.cavalcante", "termo_busca": "wiginis.cavalcante"},
+    {"nome": "Alex do Frango", "nome_civil": "Alexsandro Vasconcelos Valentim", "cod_parlamentar": 155, "identificador_sapl": "vereador.alex.frango", "termo_busca": "alex.frango"},
+    {"nome": "Cabo Deyvison", "nome_civil": "Deyvison Thalles Martins do Nascimento", "cod_parlamentar": 213, "identificador_sapl": "vereador.cabo.deyvison", "termo_busca": "cabo.deyvison"},
+    {"nome": "Dr. Cubano", "nome_civil": "Yoanis Infante Rodriguez", "cod_parlamentar": 222, "identificador_sapl": "vereador.dr.cubano", "termo_busca": "dr.cubano"},
+    {"nome": "Genilson Alves", "nome_civil": "Genilson Alves de Souza", "cod_parlamentar": 158, "identificador_sapl": "vereador.genilson.alves", "termo_busca": "genilson.alves"},
+    {"nome": "Jaílson Nogueira", "nome_civil": "Jaílson Régis Nogueira", "cod_parlamentar": 216, "identificador_sapl": "vereador.jailson.nogueira", "termo_busca": "jailson.nogueira"},
+    {"nome": "João Marcelo", "nome_civil": "João Marcelo Fonseca Paiva", "cod_parlamentar": 217, "identificador_sapl": "vereador.joao.marcelo", "termo_busca": "joao.marcelo"},
+    {"nome": "John Kenneth", "nome_civil": "John Kenneth Neves da Silva", "cod_parlamentar": 218, "identificador_sapl": "vereador.johnkenneth", "termo_busca": "johnkenneth"},
+    {"nome": "Kayo Freire", "nome_civil": "Kayo César Freire da Silva", "cod_parlamentar": 219, "identificador_sapl": "vereador.kayo.freire", "termo_busca": "kayo.freire"},
+    {"nome": "Lucas das Malhas", "nome_civil": "Lucas Venâncio Magalhães", "cod_parlamentar": 177, "identificador_sapl": "vereador.lucas.magalhaes", "termo_busca": "lucas.magalhaes"},
+    {"nome": "Marleide Cunha", "nome_civil": "Maria Marleide da Cunha Matias", "cod_parlamentar": 178, "identificador_sapl": "vereador.marleide.cunha", "termo_busca": "marleide.cunha"},
+    {"nome": "Mazinho do Saci", "nome_civil": "Francisco Ledivaldo Rodrigues", "cod_parlamentar": 214, "identificador_sapl": "vereador.mazinho.saci", "termo_busca": "mazinho.saci"},
+    {"nome": "Ozaniel Mesquita", "nome_civil": "Ozaniel Alves de Mesquita", "cod_parlamentar": 142, "identificador_sapl": "vereador.ozanielmesquita", "termo_busca": "ozanielmesquita"},
+    {"nome": "Petras", "nome_civil": "Petras Vinícius de Sousa", "cod_parlamentar": 141, "identificador_sapl": "vereador.petras", "termo_busca": "petras"},
+    {"nome": "Plúvia", "nome_civil": "Glisiany Plúvia de Oliveira", "cod_parlamentar": 215, "identificador_sapl": "vereador.pluvia", "termo_busca": "pluvia"},
+    {"nome": "Raério Emídio", "nome_civil": "Raério Emídio de Araujo", "cod_parlamentar": 144, "identificador_sapl": "vereador.raerio", "termo_busca": "raerio"},
+    {"nome": "Ricardo de Dodoca", "nome_civil": "Ricardo Soares Nogueira do Couto", "cod_parlamentar": 150, "identificador_sapl": "vereador.ricardo.dodoca", "termo_busca": "ricardo.dodoca"},
+    {"nome": "Thiago Marques", "nome_civil": "Thiago Henrique Gomes Duarte Marques", "cod_parlamentar": 220, "identificador_sapl": "vereador.thiago.marques", "termo_busca": "thiago.marques"},
+    {"nome": "Tony Cabelos", "nome_civil": "Antônio José Costa e Silva", "cod_parlamentar": 143, "identificador_sapl": "vereador.tony.cabelos", "termo_busca": "tony.cabelos"},
+    {"nome": "Vavá", "nome_civil": "Carlos Wagner de Melo Martinho", "cod_parlamentar": 212, "identificador_sapl": "vereador.vava", "termo_busca": "vava"},
+    {"nome": "Vladimir", "nome_civil": "Vladimir de Paula Tavares", "cod_parlamentar": 221, "identificador_sapl": "vereador.vladimir", "termo_busca": "vladimir"},
+    {"nome": "Wiginis Cavalcante", "nome_civil": "Francisco Wiginis Soares Cavalcante", "cod_parlamentar": 172, "identificador_sapl": "vereador.wiginis.cavalcante", "termo_busca": "wiginis.cavalcante"},
+    {"nome": "Ericsson Leonardo", "nome_civil": "Ericsson Leonardo dos Santos Martins", "cod_parlamentar": 224, "identificador_sapl": "vereador.ericsson", "termo_busca": "ericsson"},
 ]
 
 
@@ -69,6 +70,10 @@ def register_transparencia_resources(mcp: FastMCP) -> None:
                     "substring. Evite hífens ou acentos no parâmetro 'vereador'. Caso queira descobrir todos os "
                     "autores protocolados em um mês específico, chame 'get_indicacoes_vereadores' com vereador=None "
                     "e consulte a chave 'por_vereador' da resposta."
+                ),
+                "instrucoes_resource_individual": (
+                    "Para detalhes biográficos e informações individuais de um parlamentar (roadmap futuro: "
+                    "mossoro://camara/vereadores/{cod_parlamentar}), utilize o campo 'cod_parlamentar' listado abaixo."
                 ),
                 "total_listados": len(VEREADORES_CAMARA_MOSSORO),
                 "vereadores": VEREADORES_CAMARA_MOSSORO,

@@ -24,7 +24,7 @@ Especificação técnica de referência: [MCP_PORTAL_TRANSPARENCIA_SPEC.md](MCP_
 
 1. **Branch isolada por entrega**: toda nova funcionalidade, ferramenta, resource, correção ou documentação deve ser desenvolvida em uma branch isolada (`feat/<nome>`, `fix/<nome>`, `chore/<nome>`, `docs/<nome>`).
 2. **Merge sem fast-forward (`--no-ff`)**: ao finalizar e validar os testes, fazer merge na `main` com `git merge --no-ff <branch>` e mensagem explicativa.
-3. **Commits assinados**: todos os commits e merges devem usar `-s` (`git commit -s`, `git merge --no-ff -s ...`) para assinatura com `Signed-off-by: Mathezzz <andersonmmelo23@outlook.com>`.
+3. **Mensagens de commit descritivas (sem `--signoff`)**: não usar `git commit -s` / `--signoff` (o autor já é registrado no commit). Todo commit e merge deve conter **título claro** e **corpo descrevendo a feature implementada** (ex.: `git commit -m "feat: ..." -m "Descrição detalhada do que foi implementado..."`).
 4. **Acompanhamento do `TODO.md`**: após concluir cada etapa, marcar `[x]` no `TODO.md`.
 
 ## Testes e Pre-commit
