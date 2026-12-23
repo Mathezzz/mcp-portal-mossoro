@@ -89,7 +89,7 @@ Copy-Item .env.example .env
 
 **Claude Code (CLI)** — usando servidor remoto no Cloud Run (HTTP):
 ```bash
-claude mcp add --transport http portal-transparencia-mossoro https://SEU-SERVICO-CLOUD-RUN.run.app/mcp
+claude mcp add --transport http portal-transparencia-mossoro https://mcp-mossoro-transparencia.automaclube.com/mcp
 ```
 Ou local via `stdio`:
 ```bash
@@ -100,7 +100,7 @@ claude mcp add portal-transparencia-mossoro -- C:/caminho/.venv/Scripts/python.e
 
 Via CLI (servidor remoto HTTP):
 ```bash
-codex mcp add portal-transparencia-mossoro --url https://SEU-SERVICO-CLOUD-RUN.run.app/mcp
+codex mcp add portal-transparencia-mossoro --url https://mcp-mossoro-transparencia.automaclube.com/mcp
 ```
 Ou no `~/.codex/config.toml` (local `stdio`):
 ```toml
@@ -118,7 +118,7 @@ No **Antigravity**, adicione o servidor MCP no arquivo de configuração `mcp_co
 {
   "mcpServers": {
     "portal-transparencia-mossoro": {
-      "serverUrl": "https://SEU-SERVICO-CLOUD-RUN.run.app/mcp"
+      "serverUrl": "https://mcp-mossoro-transparencia.automaclube.com/mcp"
     }
   }
 }
@@ -147,7 +147,7 @@ No **OpenCode**, configure o servidor MCP no arquivo `opencode.json` na raiz do 
   "mcp": {
     "portal-transparencia-mossoro": {
       "type": "remote",
-      "url": "https://SEU-SERVICO-CLOUD-RUN.run.app/mcp",
+      "url": "https://mcp-mossoro-transparencia.automaclube.com/mcp",
       "enabled": true
     }
   }
